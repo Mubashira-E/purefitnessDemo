@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pure Fitness Studio — Transform Your Body, Elevate Your Life</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2ee;
+    --accent: #e8ff3e;
+    --accent2: #ff4d1c;
+    --gray: #1a1a1a;
+    --gray2: #252525;
+    --gray3: #3a3a3a;
+    --muted: #888;
+    --gold: #c9a84c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 3px; color: var(--white); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: rgba(245,242,238,0.65); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta { background: var(--accent); color: var(--black); padding: 0.6rem 1.6rem; font-weight: 700; font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; }
+  .nav-cta:hover { background: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; position: relative; display: flex; align-items: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1920&q=80');
+    background-size: cover; background-position: center;
+    filter: brightness(0.3);
+  }
+  .hero-grain {
+    position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    opacity: 0.5; pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 4rem; max-width: 900px; }
+  .hero-tag { display: inline-block; background: var(--accent); color: var(--black); font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 0.4rem 1rem; margin-bottom: 2rem; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(5rem, 12vw, 10rem); line-height: 0.9; letter-spacing: 2px; margin-bottom: 1.5rem; }
+  .hero h1 em { color: var(--accent); font-style: normal; }
+  .hero p { font-size: 1.1rem; color: rgba(245,242,238,0.7); max-width: 480px; line-height: 1.7; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-btns { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: var(--black); padding: 1rem 2.5rem; font-weight: 700; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; }
+  .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+  .btn-outline { border: 1px solid rgba(245,242,238,0.4); color: var(--white); padding: 1rem 2.5rem; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 2px; transition: all 0.2s; }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-stats {
+    position: absolute; bottom: 3rem; right: 4rem; z-index: 2;
+    display: flex; gap: 3rem;
+  }
+  .stat { text-align: center; }
+  .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--accent); line-height: 1; }
+  .stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-top: 0.3rem; }
+
+  /* SECTION BASE */
+  section { padding: 6rem 4rem; }
+  .section-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.5rem, 5vw, 4.5rem); line-height: 1; margin-bottom: 1.5rem; }
+  .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; font-weight: 300; }
+
+  /* TRAINING */
+  .training { background: var(--gray); }
+  .training-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 4rem; background: var(--gray3); }
+  .training-card {
+    background: var(--gray); padding: 2.5rem 2rem; position: relative; overflow: hidden;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .training-card:hover { background: var(--gray2); }
+  .training-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--accent); transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+  }
+  .training-card:hover::before { transform: scaleX(1); }
+  .training-icon { font-size: 2.5rem; margin-bottom: 1.5rem; }
+  .training-card h3 { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; margin-bottom: 0.8rem; }
+  .training-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .training-num { position: absolute; bottom: 1.5rem; right: 2rem; font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: rgba(255,255,255,0.04); }
+
+  /* MEMBERSHIP */
+  .membership { background: var(--black); }
+  .plans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 4rem; }
+  .plan-card {
+    border: 1px solid var(--gray3); padding: 2.5rem 2rem; border-radius: 4px;
+    position: relative; transition: all 0.3s; background: var(--gray);
+  }
+  .plan-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .plan-card.featured { border-color: var(--accent); background: var(--gray2); }
+  .plan-badge { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--accent); color: var(--black); font-size: 0.65rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 0.3rem 1rem; }
+  .plan-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+  .plan-price { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; line-height: 1; margin-bottom: 0.3rem; }
+  .plan-price span { font-family: 'DM Sans', sans-serif; font-size: 1rem; color: var(--muted); }
+  .plan-features { list-style: none; margin: 1.5rem 0 2rem; }
+  .plan-features li { padding: 0.6rem 0; border-bottom: 1px solid var(--gray3); font-size: 0.85rem; color: rgba(245,242,238,0.8); display: flex; align-items: center; gap: 0.6rem; }
+  .plan-features li::before { content: '✓'; color: var(--accent); font-weight: 700; }
+  .plan-btn { display: block; text-align: center; padding: 0.9rem; border: 1px solid rgba(245,242,238,0.3); color: var(--white); text-decoration: none; font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; transition: all 0.2s; border-radius: 2px; }
+  .plan-btn:hover, .plan-card.featured .plan-btn { background: var(--accent); color: var(--black); border-color: var(--accent); }
+
+  /* FEATURES */
+  .features { background: var(--gray); }
+  .features-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; margin-top: 4rem; }
+  .features-img { position: relative; }
+  .features-img img { width: 100%; height: 600px; object-fit: cover; border-radius: 4px; filter: brightness(0.85); }
+  .features-img-badge {
+    position: absolute; bottom: -2rem; right: -2rem;
+    background: var(--accent); color: var(--black); padding: 2rem;
+    font-family: 'Bebas Neue', sans-serif; text-align: center;
+  }
+  .features-img-badge .big { font-size: 3rem; line-height: 1; }
+  .features-img-badge .small { font-size: 0.8rem; letter-spacing: 2px; }
+  .features-list { display: flex; flex-direction: column; gap: 2rem; }
+  .feature-item { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .feature-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; color: var(--accent); line-height: 1; min-width: 3rem; }
+  .feature-item h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.4rem; }
+  .feature-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* TRAINERS */
+  .trainers { background: var(--black); }
+  .trainers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 4rem; }
+  .trainer-card { position: relative; overflow: hidden; border-radius: 4px; cursor: pointer; }
+  .trainer-card img { width: 100%; height: 380px; object-fit: cover; filter: brightness(0.75) grayscale(20%); transition: all 0.4s; }
+  .trainer-card:hover img { filter: brightness(0.5) grayscale(0%); transform: scale(1.05); }
+  .trainer-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; background: linear-gradient(transparent, rgba(0,0,0,0.9)); }
+  .trainer-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; }
+  .trainer-role { font-size: 0.75rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; }
+  .trainer-overlay { position: absolute; inset: 0; padding: 1.5rem; background: rgba(10,10,10,0.88); display: flex; flex-direction: column; justify-content: center; opacity: 0; transition: opacity 0.3s; }
+  .trainer-card:hover .trainer-overlay { opacity: 1; }
+  .trainer-overlay p { font-size: 0.85rem; color: rgba(245,242,238,0.75); line-height: 1.7; margin-bottom: 1rem; }
+  .trainer-overlay .tag { font-size: 0.7rem; background: var(--accent); color: var(--black); padding: 0.2rem 0.6rem; font-weight: 700; display: inline-block; }
+
+  /* BOOKING */
+  .booking { background: var(--gray2); }
+  .booking-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .booking-form { background: var(--gray); border: 1px solid var(--gray3); padding: 3rem; border-radius: 4px; }
+  .booking-form h3 { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .booking-form .sub { color: var(--muted); font-size: 0.85rem; margin-bottom: 2rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label { font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--gray2); border: 1px solid var(--gray3); color: var(--white);
+    padding: 0.8rem 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    border-radius: 2px; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--gray2); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-submit { width: 100%; background: var(--accent); color: var(--black); border: none; padding: 1rem; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: all 0.2s; }
+  .form-submit:hover { background: var(--white); }
+  .booking-info { display: flex; flex-direction: column; gap: 2rem; }
+  .booking-info-item { border-left: 3px solid var(--accent); padding-left: 1.5rem; }
+  .booking-info-item h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.4rem; }
+  .booking-info-item p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+
+  /* CENTRES */
+  .centres { background: var(--black); }
+  .centres-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .centre-card { border: 1px solid var(--gray3); border-radius: 4px; overflow: hidden; transition: all 0.3s; }
+  .centre-card:hover { border-color: var(--accent); }
+  .centre-img { height: 200px; overflow: hidden; }
+  .centre-img img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7); transition: all 0.4s; }
+  .centre-card:hover .centre-img img { filter: brightness(0.9); transform: scale(1.05); }
+  .centre-body { padding: 1.5rem; }
+  .centre-body h3 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 0.5rem; }
+  .centre-body p { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+  .centre-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .centre-tag { font-size: 0.65rem; letter-spacing: 1.5px; background: var(--gray3); color: var(--muted); padding: 0.3rem 0.7rem; border-radius: 2px; text-transform: uppercase; }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--gray); }
+  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem; }
+  .testi-card { background: var(--gray2); padding: 2rem; border-radius: 4px; border: 1px solid var(--gray3); position: relative; }
+  .testi-card::before { content: '"'; font-family: 'Bebas Neue', sans-serif; font-size: 6rem; color: var(--accent); position: absolute; top: 0; right: 1.5rem; line-height: 1; opacity: 0.5; }
+  .testi-text { font-size: 0.9rem; line-height: 1.8; color: rgba(245,242,238,0.8); margin-bottom: 1.5rem; font-style: italic; font-weight: 300; }
+  .testi-author { display: flex; align-items: center; gap: 1rem; }
+  .testi-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+  .testi-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.9rem; }
+  .testi-plan { font-size: 0.7rem; color: var(--accent); letter-spacing: 1.5px; text-transform: uppercase; }
+  .stars { color: var(--accent); font-size: 0.8rem; margin-bottom: 0.8rem; }
+
+  /* ACTIVITIES */
+  .activities { background: var(--black); }
+  .activities-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: auto auto; gap: 1.5rem; margin-top: 4rem; }
+  .activity-card { position: relative; overflow: hidden; border-radius: 4px; }
+  .activity-card img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); transition: all 0.4s; min-height: 240px; }
+  .activity-card:hover img { filter: brightness(0.4); transform: scale(1.04); }
+  .activity-card.tall { grid-row: span 2; }
+  .activity-card.tall img { min-height: 520px; }
+  .activity-label {
+    position: absolute; bottom: 1.5rem; left: 1.5rem;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+  }
+  .activity-label span { display: block; font-size: 0.7rem; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.3rem; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+  /* HEALTH ASSESSMENT */
+  .assessment { background: var(--gray2); }
+  .assessment-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .assessment-visual { position: relative; }
+  .assessment-visual img { width: 100%; height: 550px; object-fit: cover; border-radius: 4px; }
+  .assessment-widget {
+    position: absolute; top: 2rem; right: -3rem;
+    background: var(--black); border: 1px solid var(--gray3);
+    padding: 1.5rem; border-radius: 4px; width: 220px;
+  }
+  .assessment-widget .title { font-size: 0.7rem; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1rem; }
+  .bar-item { margin-bottom: 0.8rem; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 0.75rem; margin-bottom: 0.3rem; }
+  .bar-track { height: 4px; background: var(--gray3); border-radius: 2px; }
+  .bar-fill { height: 100%; background: var(--accent); border-radius: 2px; }
+  .assessment-steps { display: flex; flex-direction: column; gap: 1.5rem; }
+  .step { display: flex; gap: 1rem; align-items: flex-start; }
+  .step-circle { width: 40px; height: 40px; border: 2px solid var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; color: var(--accent); flex-shrink: 0; }
+  .step h4 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.3rem; }
+  .step p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* CTA STRIP */
+  .cta-strip { background: var(--accent); padding: 5rem 4rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+  .cta-strip h2 { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; color: var(--black); line-height: 1; max-width: 600px; }
+  .cta-strip a { background: var(--black); color: var(--accent); padding: 1.2rem 3rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; font-size: 0.85rem; border-radius: 2px; white-space: nowrap; transition: all 0.2s; }
+  .cta-strip a:hover { background: var(--gray); }
+
+  /* FOOTER */
+  footer { background: var(--gray); padding: 4rem; border-top: 1px solid var(--gray3); }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+  .footer-brand .logo { display: block; margin-bottom: 1rem; }
+  .footer-brand p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; max-width: 280px; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+  .footer-col a { color: var(--muted); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom { border-top: 1px solid var(--gray3); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+  .social-links { display: flex; gap: 1rem; }
+  .social-link { width: 36px; height: 36px; border: 1px solid var(--gray3); display: flex; align-items: center; justify-content: center; color: var(--muted); text-decoration: none; font-size: 0.8rem; border-radius: 2px; transition: all 0.2s; }
+  .social-link:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SCROLL ANIMATIONS */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* TICKER */
+  .ticker { background: var(--accent); padding: 0.7rem 0; overflow: hidden; }
+  .ticker-inner { display: flex; gap: 3rem; animation: ticker 20s linear infinite; white-space: nowrap; }
+  .ticker-inner span { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; letter-spacing: 3px; color: var(--black); flex-shrink: 0; }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* MEDICAL */
+  .medical { background: var(--gray); }
+  .medical-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 4rem; }
+  .medical-card { background: var(--gray2); border: 1px solid var(--gray3); padding: 2.5rem; border-radius: 4px; display: flex; gap: 1.5rem; align-items: flex-start; transition: all 0.3s; }
+  .medical-card:hover { border-color: var(--accent); }
+  .medical-icon { width: 56px; height: 56px; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; border-radius: 2px; }
+  .medical-card h3 { font-family: 'Syne', sans-serif; font-weight: 700; margin-bottom: 0.5rem; }
+  .medical-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">PURE <span>FITNESS</span> STUDIO</a>
+  <ul class="nav-links">
+    <li><a href="#training">Training</a></li>
+    <li><a href="#membership">Membership</a></li>
+    <li><a href="#trainers">Trainers</a></li>
+    <li><a href="#centres">Centres</a></li>
+    <li><a href="#activities">Activities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Free Trial</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-tag">📍 Kerala's Premium Fitness Destination</div>
+    <h1>FORGE<br>YOUR <em>BEST</em><br>SELF</h1>
+    <p>Three state-of-the-art centres across Kerala. Expert trainers, personalized plans, and a community that pushes you beyond limits.</p>
+    <div class="hero-btns">
+      <a href="#membership" class="btn-primary">View Membership</a>
+      <a href="#contact" class="btn-outline">Book Free Trial</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Training Types</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Centres</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Members</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">12+</div>
+      <div class="stat-label">Expert Trainers</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>Weight Loss</span><span>★</span>
+    <span>Yoga Training</span><span>★</span>
+    <span>Zumba</span><span>★</span>
+    <span>Aerobics</span><span>★</span>
+    <span>Physiotherapy</span><span>★</span>
+    <span>Nutrition & Diet</span><span>★</span>
+    <span>Bodybuilding</span><span>★</span>
+    <span>Weight Gain</span><span>★</span>
+    <span>Trainer at Home</span><span>★</span>
+    <span>Weight Loss</span><span>★</span>
+    <span>Yoga Training</span><span>★</span>
+    <span>Zumba</span><span>★</span>
+    <span>Aerobics</span><span>★</span>
+    <span>Physiotherapy</span><span>★</span>
+    <span>Nutrition & Diet</span><span>★</span>
+    <span>Bodybuilding</span><span>★</span>
+    <span>Weight Gain</span><span>★</span>
+    <span>Trainer at Home</span><span>★</span>
+  </div>
+</div>
+
+<!-- TRAINING TYPES -->
+<section class="training reveal" id="training">
+  <div class="section-tag">What We Offer</div>
+  <div class="section-title">TRAINING<br>PROGRAMS</div>
+  <div class="section-sub">From intense bodybuilding to calming yoga — every fitness goal is covered with expert guidance and personalized plans.</div>
+  <div class="training-grid">
+    <div class="training-card">
+      <div class="training-icon">🔥</div>
+      <h3>Weight Loss</h3>
+      <p>Science-backed fat loss programs combining cardio, strength, and diet to burn fat effectively and sustainably.</p>
+      <div class="training-num">01</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">💪</div>
+      <h3>Weight Gain</h3>
+      <p>Structured muscle-building protocols with nutrition plans designed to pack on lean mass progressively.</p>
+      <div class="training-num">02</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">🧘</div>
+      <h3>Yoga Training</h3>
+      <p>Traditional and modern yoga styles to improve flexibility, strength, and mental clarity for all levels.</p>
+      <div class="training-num">03</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">🎵</div>
+      <h3>Aerobics</h3>
+      <p>High-energy group aerobics sessions that boost cardiovascular health while keeping workouts fun and social.</p>
+      <div class="training-num">04</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">🥗</div>
+      <h3>Nutrition & Diet</h3>
+      <p>One-on-one diet counselling by certified nutritionists to complement your training and accelerate results.</p>
+      <div class="training-num">05</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">🩺</div>
+      <h3>Physiotherapy</h3>
+      <p>Expert physiotherapy services to recover from injuries, manage chronic pain, and prevent future setbacks.</p>
+      <div class="training-num">06</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">💃</div>
+      <h3>Zumba</h3>
+      <p>Latin-inspired dance fitness that makes working out feel like a party — perfect for all fitness levels.</p>
+      <div class="training-num">07</div>
+    </div>
+    <div class="training-card">
+      <div class="training-icon">🏆</div>
+      <h3>Pro Bodybuilding</h3>
+      <p>Compete-ready programs designed by professional bodybuilding coaches for serious athletes and enthusiasts.</p>
+      <div class="training-num">08</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features reveal" id="about">
+  <div class="features-layout">
+    <div class="features-img">
+      <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80" alt="Training at Pure Fitness Studio">
+      <div class="features-img-badge">
+        <div class="big">95%</div>
+        <div class="small">Member Retention</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Why Pure Fitness</div>
+      <div class="section-title">A STUDIO BUILT FOR RESULTS</div>
+      <div class="section-sub" style="margin-bottom:2.5rem;">We don't just give you a gym — we give you a system, a community, and expert support every step of the way.</div>
+      <div class="features-list">
+        <div class="feature-item">
+          <div class="feature-num">01</div>
+          <div>
+            <h4>Cross-Centre Access</h4>
+            <p>Your membership works at all 3 Pure Fitness centres — Kayiliad, Vadanamkurissi, and Kothakurissi. Train wherever is most convenient.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">02</div>
+          <div>
+            <h4>Trainer at Home Service</h4>
+            <p>Our certified trainers visit your location for personalized one-on-one sessions when you can't make it to the studio.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">03</div>
+          <div>
+            <h4>Online Pre-Recorded Content</h4>
+            <p>Access exclusive workout videos and diet plans anytime, anywhere — available throughout your active subscription period.</p>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">04</div>
+          <div>
+            <h4>Flexible, Negotiable Pricing</h4>
+            <p>We believe fitness should be accessible. Reach out to discuss custom pricing that fits your budget and training needs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMBERSHIP PLANS -->
+<section class="membership reveal" id="membership">
+  <div style="text-align: center; margin-bottom: 1rem;">
+    <div class="section-tag" style="display:inline-block;">Membership Plans</div>
+  </div>
+  <div class="section-title" style="text-align:center;">CHOOSE YOUR<br>JOURNEY</div>
+  <p style="text-align:center; color:var(--muted); font-size:0.9rem; max-width:500px; margin:0 auto;">All memberships include cross-centre access. Pricing is flexible — contact us for customized packages.</p>
+  <div class="plans-grid">
+    <div class="plan-card">
+      <div class="plan-name">Student Plan</div>
+      <div class="plan-price">₹999 <span>/ 3 months</span></div>
+      <ul class="plan-features">
+        <li>Valid student ID required</li>
+        <li>Gym floor access</li>
+        <li>Group aerobics & Zumba</li>
+        <li>Basic diet guidance</li>
+        <li>Cross-centre access</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Get Started</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Ladies Package</div>
+      <div class="plan-price">₹1499 <span>/ month</span></div>
+      <ul class="plan-features">
+        <li>Ladies-only sessions available</li>
+        <li>Yoga + Zumba included</li>
+        <li>Nutrition counselling</li>
+        <li>Physiotherapy access</li>
+        <li>Cross-centre access</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Get Started</a>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Couples Package</div>
+      <div class="plan-price">₹2499 <span>/ month</span></div>
+      <ul class="plan-features">
+        <li>2 members full access</li>
+        <li>All training types included</li>
+        <li>Personal trainer sessions</li>
+        <li>Online video content</li>
+        <li>Priority booking slots</li>
+        <li>Cross-centre access</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Get Started</a>
+    </div>
+    <div class="plan-card">
+      <div class="plan-name">Annual Gold</div>
+      <div class="plan-price">₹9999 <span>/ year</span></div>
+      <ul class="plan-features">
+        <li>All training programs</li>
+        <li>Unlimited PT sessions</li>
+        <li>Medical panel access</li>
+        <li>Trainer at Home — 4x/mo</li>
+        <li>Full online content library</li>
+        <li>Cross-centre access</li>
+      </ul>
+      <a href="#contact" class="plan-btn">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- HEALTH ASSESSMENT -->
+<section class="assessment reveal" id="assessment">
+  <div class="assessment-layout">
+    <div class="assessment-visual">
+      <img src="https://images.unsplash.com/photo-1594911772125-07fc7a2d8d9f?w=800&q=80" alt="Health Assessment">
+      <div class="assessment-widget">
+        <div class="title">Your Fitness Score</div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Strength</span><span>78%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:78%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Cardio</span><span>65%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:65%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Flexibility</span><span>52%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span>Nutrition</span><span>88%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-tag">Personalized Health Assessment</div>
+      <div class="section-title">WE PLAN YOUR PERFECT FIT</div>
+      <div class="section-sub" style="margin-bottom:3rem;">Tell us about your health, body, and goals. Our system recommends the ideal workout and diet plan tailored specifically for you.</div>
+      <div class="assessment-steps">
+        <div class="step">
+          <div class="step-circle">1</div>
+          <div>
+            <h4>Fill Your Health Profile</h4>
+            <p>Enter your age, weight, medical history, and fitness goals through our simple online form.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-circle">2</div>
+          <div>
+            <h4>Get Expert Analysis</h4>
+            <p>Our trainers and medical panel review your details and craft a personalized program just for you.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-circle">3</div>
+          <div>
+            <h4>Start Your Plan</h4>
+            <p>Begin your tailored workout and diet plan with full trainer support from day one — in centre or at home.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-circle">4</div>
+          <div>
+            <h4>Track & Evolve</h4>
+            <p>Regular check-ins to monitor progress and update your plan as you grow stronger and hit new milestones.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICAL PANEL -->
+<section class="medical reveal">
+  <div class="section-tag">Medical Panel</div>
+  <div class="section-title">HEALTH-FIRST<br>APPROACH</div>
+  <div class="section-sub">We go beyond gym training — our dedicated medical professionals ensure your fitness journey is safe, effective, and holistic.</div>
+  <div class="medical-grid">
+    <div class="medical-card">
+      <div class="medical-icon">🩻</div>
+      <div>
+        <h3>Physiotherapy Centre</h3>
+        <p>Our certified physiotherapists work with members to prevent and recover from injuries. Available at all three centres for in-person and online consultations.</p>
+      </div>
+    </div>
+    <div class="medical-card">
+      <div class="medical-icon">👨‍⚕️</div>
+      <div>
+        <h3>Doctors Panel</h3>
+        <p>Access to our panel of fitness-oriented medical doctors for health screenings, fitness clearances, and medical guidance tied to your training program.</p>
+      </div>
+    </div>
+    <div class="medical-card">
+      <div class="medical-icon">🥦</div>
+      <div>
+        <h3>Nutrition Experts</h3>
+        <p>Our registered dieticians create science-backed meal plans that complement your workouts, whether you're losing weight, building muscle, or managing health conditions.</p>
+      </div>
+    </div>
+    <div class="medical-card">
+      <div class="medical-icon">❤️</div>
+      <div>
+        <h3>Health Screening</h3>
+        <p>Regular health assessments including body composition analysis, fitness tests, and blood pressure monitoring to keep your training on the right track.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRAINERS -->
+<section class="trainers reveal" id="trainers">
+  <div class="section-tag">Our Coaches</div>
+  <div class="section-title">MEET THE<br>EXPERTS</div>
+  <div class="section-sub">Each trainer brings specialized expertise, certifications, and a passion for transforming lives through fitness.</div>
+  <div class="trainers-grid">
+    <div class="trainer-card">
+      <img src="https://images.unsplash.com/photo-1567013127542-490d757e6349?w=400&q=80" alt="Trainer Arjun">
+      <div class="trainer-info">
+        <div class="trainer-name">Arjun Menon</div>
+        <div class="trainer-role">Head Coach · Bodybuilding</div>
+      </div>
+      <div class="trainer-overlay">
+        <p>National-level bodybuilder with 8 years of coaching experience. Expert in hypertrophy training and contest prep programs.</p>
+        <div class="tag">Bodybuilding · Weight Gain</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&q=80" alt="Trainer Priya">
+      <div class="trainer-info">
+        <div class="trainer-name">Priya Nair</div>
+        <div class="trainer-role">Yoga & Zumba Specialist</div>
+      </div>
+      <div class="trainer-overlay">
+        <p>Certified yoga instructor with 6 years in Hatha and Vinyasa. Also leads our most popular Zumba sessions every week.</p>
+        <div class="tag">Yoga · Zumba · Aerobics</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&q=80" alt="Trainer Rahul">
+      <div class="trainer-info">
+        <div class="trainer-name">Rahul Krishnan</div>
+        <div class="trainer-role">Fat Loss Expert</div>
+      </div>
+      <div class="trainer-overlay">
+        <p>Specializes in sustainable weight loss combining HIIT, functional training, and nutrition coaching. 500+ transformations.</p>
+        <div class="tag">Weight Loss · Nutrition</div>
+      </div>
+    </div>
+    <div class="trainer-card">
+      <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400&q=80" alt="Trainer Divya">
+      <div class="trainer-info">
+        <div class="trainer-name">Divya Thomas</div>
+        <div class="trainer-role">Physiotherapist · BPT</div>
+      </div>
+      <div class="trainer-overlay">
+        <p>Licensed physiotherapist with a sports medicine background. Heads our rehabilitation centre and injury prevention programs.</p>
+        <div class="tag">Physiotherapy · Rehab</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CENTRES -->
+<section class="centres reveal" id="centres">
+  <div class="section-tag">Our Locations</div>
+  <div class="section-title">FIND US<br>NEAR YOU</div>
+  <div class="section-sub">Three fully-equipped centres across Kerala. Your membership grants access to all three — train wherever suits you best.</div>
+  <div class="centres-grid">
+    <div class="centre-card">
+      <div class="centre-img">
+        <img src="https://images.unsplash.com/photo-1580261450046-d0a30080dc9b?w=600&q=80" alt="Kayiliad Centre">
+      </div>
+      <div class="centre-body">
+        <h3>Kayiliad Centre</h3>
+        <p>📍 Main Branch · Open 5AM – 10PM daily</p>
+        <p style="color:var(--muted); font-size:0.82rem; margin-bottom:1rem;">Our flagship location featuring the full suite of equipment, a dedicated yoga studio, and the physiotherapy centre.</p>
+        <div class="centre-tags">
+          <span class="centre-tag">Full Equipment</span>
+          <span class="centre-tag">Yoga Studio</span>
+          <span class="centre-tag">Physio Centre</span>
+          <span class="centre-tag">Parking</span>
+        </div>
+      </div>
+    </div>
+    <div class="centre-card">
+      <div class="centre-img">
+        <img src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=600&q=80" alt="Vadanamkurissi Centre">
+      </div>
+      <div class="centre-body">
+        <h3>Vadanamkurissi Centre</h3>
+        <p>📍 Branch · Open 6AM – 9PM daily</p>
+        <p style="color:var(--muted); font-size:0.82rem; margin-bottom:1rem;">A modern facility offering all major training programs including group Zumba and aerobics classes throughout the week.</p>
+        <div class="centre-tags">
+          <span class="centre-tag">Group Classes</span>
+          <span class="centre-tag">Zumba Studio</span>
+          <span class="centre-tag">Cardio Zone</span>
+        </div>
+      </div>
+    </div>
+    <div class="centre-card">
+      <div class="centre-img">
+        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=600&q=80" alt="Kothakurissi Centre">
+      </div>
+      <div class="centre-body">
+        <h3>Kothakurissi Centre</h3>
+        <p>📍 Branch · Open 5:30AM – 9:30PM daily</p>
+        <p style="color:var(--muted); font-size:0.82rem; margin-bottom:1rem;">Compact and fully-equipped facility focused on personal training, weight training, and nutrition counselling services.</p>
+        <div class="centre-tags">
+          <span class="centre-tag">Personal Training</span>
+          <span class="centre-tag">Weight Room</span>
+          <span class="centre-tag">Nutrition Desk</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="activities reveal" id="activities">
+  <div class="section-tag">Community & Events</div>
+  <div class="section-title">BEYOND THE<br>GYM</div>
+  <div class="section-sub" style="margin-bottom:3rem;">We believe fitness is a lifestyle. Our activities and community events keep you engaged, motivated, and connected.</div>
+  <div class="activities-grid">
+    <div class="activity-card tall">
+      <img src="https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600&q=80" alt="Group Cardio">
+      <div class="activity-label">
+        <span>Group Programs</span>
+        Group Cardio & Dance Classes
+      </div>
+    </div>
+    <div class="activity-card">
+      <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?w=600&q=80" alt="Tours">
+      <div class="activity-label">
+        <span>Member Trips</span>
+        Fitness Tours & Retreats
+      </div>
+    </div>
+    <div class="activity-card">
+      <img src="https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=600&q=80" alt="Celebrations">
+      <div class="activity-label">
+        <span>Celebrations</span>
+        Onam · Vishu · Eid Events
+      </div>
+    </div>
+    <div class="activity-card" style="grid-column: span 2;">
+      <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=900&q=80" alt="Group Dance">
+      <div class="activity-label">
+        <span>Classes</span>
+        Dance Fitness · Zumba Parties · Aerobics Marathons
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials reveal">
+  <div class="section-tag">Member Stories</div>
+  <div class="section-title">REAL<br>TRANSFORMATIONS</div>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">I lost 18kg in 5 months at Pure Fitness. Rahul sir's weight loss program is extraordinary. The diet plan and the support I received changed my life completely.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80" alt="Sreeja">
+        <div>
+          <div class="testi-name">Sreeja Krishnamurthy</div>
+          <div class="testi-plan">Weight Loss Program · Kayiliad</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">The cross-centre access is a game changer. I train at Kayiliad on weekdays and Kothakurissi on weekends. Priya ma'am's yoga classes have fixed my back pain completely.</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Anil">
+        <div>
+          <div class="testi-name">Anil Varghese</div>
+          <div class="testi-plan">Annual Gold · All Centres</div>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p class="testi-text">As a couple we joined the couples package and it was the best decision. We work out together, support each other, and the trainers make it so enjoyable. Highly recommended!</p>
+      <div class="testi-author">
+        <img class="testi-avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Meera">
+        <div>
+          <div class="testi-name">Meera & Sunil Pillai</div>
+          <div class="testi-plan">Couples Package · Vadanamkurissi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING / CONTACT -->
+<section class="booking reveal" id="contact">
+  <div class="booking-layout">
+    <div>
+      <div class="section-tag">Book a Session</div>
+      <div class="section-title">START YOUR<br>FREE TRIAL</div>
+      <div class="section-sub" style="margin-bottom:3rem;">No commitment, no pressure. Try Pure Fitness Studio for free and experience the difference expert coaching makes.</div>
+      <div class="booking-info">
+        <div class="booking-info-item">
+          <h4>Flexible Appointment Booking</h4>
+          <p>Choose your preferred time slot and centre. Our trainers will be ready to give you the best first session of your life.</p>
+        </div>
+        <div class="booking-info-item">
+          <h4>Trainer at Home</h4>
+          <p>Can't visit us? Select 'Home Visit' and our trainer comes to you. Available across the three centre regions.</p>
+        </div>
+        <div class="booking-info-item">
+          <h4>Health Assessment Included</h4>
+          <p>Every new member gets a complimentary health assessment to design the most effective program for your goals.</p>
+        </div>
+        <div class="booking-info-item">
+          <h4>Reach Us Directly</h4>
+          <p>📞 +91 98765 43210 &nbsp;|&nbsp; ✉️ hello@purefitnessstudio.in</p>
+        </div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <h3>Book Your Trial</h3>
+      <p class="sub">Fill out the form and we'll confirm your slot within 2 hours.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Nair">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="+91 98765 43210">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Training Interest</label>
+        <select>
+          <option>Select a program</option>
+          <option>Weight Loss</option>
+          <option>Weight Gain / Bodybuilding</option>
+          <option>Yoga Training</option>
+          <option>Aerobics</option>
+          <option>Zumba</option>
+          <option>Nutrition & Diet</option>
+          <option>Physiotherapy</option>
+          <option>Trainer at Home</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Centre</label>
+          <select>
+            <option>Kayiliad</option>
+            <option>Vadanamkurissi</option>
+            <option>Kothakurissi</option>
+            <option>Home Visit</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select>
+            <option>Morning 5–8 AM</option>
+            <option>Morning 8–12 PM</option>
+            <option>Afternoon 12–4 PM</option>
+            <option>Evening 4–7 PM</option>
+            <option>Evening 7–10 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Any health conditions? (optional)</label>
+        <textarea placeholder="e.g. diabetes, knee pain, hypertension..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('🎉 Trial booked! We\'ll confirm your slot within 2 hours. Welcome to Pure Fitness Studio!')">Book Free Trial →</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA STRIP -->
+<div class="cta-strip reveal">
+  <h2>READY TO TRANSFORM YOUR BODY AND MIND?</h2>
+  <a href="#contact">Start Today — It's Free</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">PURE <span>FITNESS</span> STUDIO</a>
+      <p>Three state-of-the-art fitness centres across Kerala, dedicated to transforming lives through expert coaching, personalized plans, and a world-class training environment.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="#">Weight Loss</a></li>
+        <li><a href="#">Weight Gain</a></li>
+        <li><a href="#">Yoga Training</a></li>
+        <li><a href="#">Aerobics</a></li>
+        <li><a href="#">Zumba</a></li>
+        <li><a href="#">Physiotherapy</a></li>
+        <li><a href="#">Bodybuilding</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Trainers</a></li>
+        <li><a href="#">Membership Plans</a></li>
+        <li><a href="#">Activities</a></li>
+        <li><a href="#">Medical Panel</a></li>
+        <li><a href="#">Online Content</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Kayiliad Centre</a></li>
+        <li><a href="#">📍 Vadanamkurissi</a></li>
+        <li><a href="#">📍 Kothakurissi</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">✉️ hello@purefitness.in</a></li>
+        <li><a href="#">Trainer at Home</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Pure Fitness Studio. All rights reserved. Built for Kerala's finest fitness community.</p>
+    <div class="social-links">
+      <a href="#" class="social-link">ig</a>
+      <a href="#" class="social-link">fb</a>
+      <a href="#" class="social-link">yt</a>
+      <a href="#" class="social-link">wa</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 80 ? 'rgba(10,10,10,0.98)' : 'rgba(10,10,10,0.92)';
+  });
+</script>
+</body>
+</html>
